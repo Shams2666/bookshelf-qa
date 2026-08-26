@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bookshelf</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Bookshelf</h1>
+      <p class="subtitle">A small library, kept deliberately testable.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="search-heading">
+        <h2 id="search-heading">Find a book</h2>
+        <label for="search">Search by title or author</label>
+        <input
+          id="search"
+          data-testid="search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="e.g. Feathers"
+        />
+      </section>
+
+      <section aria-labelledby="list-heading">
+        <h2 id="list-heading">Books</h2>
+        <p data-testid="result-count" class="count" aria-live="polite"></p>
+
+        <ul id="book-list" data-testid="book-list"></ul>
+
+        <p id="empty-state" data-testid="empty-state" class="empty" hidden>
+          No books match your search. Try a different title or author.
+        </p>
+      </section>
+
+      <section aria-labelledby="add-heading">
+        <h2 id="add-heading">Add a book</h2>
+
+        <form id="add-form" data-testid="add-form" novalidate>
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" data-testid="title-input" name="title" type="text" />
+            <span class="error" data-testid="title-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="author">Author</label>
+            <input id="author" data-testid="author-input" name="author" type="text" />
+            <span class="error" data-testid="author-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="year">Year</label>
+            <input id="year" data-testid="year-input" name="year" type="number" />
+            <span class="error" data-testid="year-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" data-testid="submit-button">Add book</button>
+        </form>
+
+        <p id="form-status" data-testid="form-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "bookshelf-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end and API test suite for a small Bookshelf app: Playwright + TypeScript, schema-validated API contracts, page objects, accessibility checks, and CI on GitHub Actions.",
+  "scripts": {
+    "app": "node app/server.mjs",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "verify:app": "node tools/verify-app.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "zod": "^4.4.3"
+  }
+}
