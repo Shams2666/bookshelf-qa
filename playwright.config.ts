@@ -1,7 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = Number(process.env.PORT ?? 4173);
-const baseURL = process.env.BASE_URL ?? `http://localhost:${PORT}`;
+// 127.0.0.1 rather than localhost on purpose: on some CI runners "localhost"
+// resolves to ::1 first, and the app listens on IPv4 only — which shows up as a
+// connection refused that has nothing to do with the tests.
+const baseURL = process.env.BASE_URL ?? `http://127.0.0.1:${PORT}`;
 const isCI = !!process.env.CI;
 
 export default defineConfig({
